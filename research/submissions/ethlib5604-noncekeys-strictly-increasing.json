@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-8250 nonce keys are strictly increasing after frame transaction validation",
+  "claim": "For every pinned EthLib fork, frame transaction, and validation witness, successful `validateFrameTransaction fork tx = .ok v` implies that `tx.nonceKeys` is strictly increasing in numeric `U256` value. In particular, every pair at distinct increasing indices has unequal numeric values.",
+  "novelty": "This is a narrow corollary of the pinned EIP-8141/EIP-8250 frame-validation rules: it exposes the already-enforced nonce-key order as an index-level theorem rather than a validation-success fact, and proves duplicate-freedom directly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Execution/Transactions/FrameValidity.lean",
+      "relationship": "Pinned upstream definition of validateFrameTransaction and validateNonceKeys."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/research/research/submissions/ethlib5604-frame-validity-structural-invariants.json",
+      "relationship": "The existing structural-invariant record includes nonce-key canonicality; this record isolates its index-level corollary."
+    }
+  ],
+  "research_direction": "Upstream EthLib@pq EIP-8250 nonce-key canonicality",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Execution/Transactions/FrameValidity.lean",
+        "title": "EthLib FrameValidity",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned source of validateNonceKeys and validateFrameTransaction.",
+        "priority_evidence": "Ethereum EthLib commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c."
+      }
+    ],
+    "discovery_basis": "Compared the pinned FrameValidity implementation with the existing structural-invariant record, then isolated the nonce-key ordering consequence as a standalone theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib5604-noncekeys-strictly-increasing.json",
+    "reproduce": "Run pnp format and pnp check on this submission, then run the Docker Lean 4.36 check before preflight."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3b312a1496322f0c3633241d85a59ae0889b8150",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "States and proves the standalone nonce-key strict-order corollary over pinned EthLib."
+  },
+  "limitations": "The theorem covers only successful frame-transaction validation and strictly increasing nonce-key values. It does not prove transaction execution, gas accounting, cryptographic authorization, or the nonce semantics of a later state transition."
+}
